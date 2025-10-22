@@ -45,6 +45,7 @@ from .model.layer import Layers
 from .model.network import NetworkLayer
 from .model.path import PathLayer
 from .model.matcheur import Matcheur
+from .services import translator
 
 
 class MapMatching:
@@ -63,21 +64,11 @@ class MapMatching:
         # initialize plugin directory
         self.plugin_dir = os.path.dirname(__file__)
         # initialize locale
-        locale = QSettings().value('locale/userLocale')[0:2]
-
-        locale_path = os.path.join(
-            self.plugin_dir,
-            'i18n',
-            'MapMatching_{}.qm'.format(locale))
-
-        if os.path.exists(locale_path):
-            self.translator = QTranslator()
-            self.translator.load(locale_path)
-            QCoreApplication.installTranslator(self.translator)
+        self.translator = translator.Translator()
 
         # Declare instance attributes
         self.actions = []
-        self.menu = self.tr(u'q3m.window.title')
+        self.menu = self.tr("q3m.window.title")
 
         # Check if plugin was started the first time in current QGIS session
         # Must be set in initGui() to survive plugin reloads
@@ -102,21 +93,20 @@ class MapMatching:
         :returns: Translated version of message.
         :rtype: QString
         """
-        # noinspection PyTypeChecker,PyArgumentList,PyCallByClass
-
-        return QCoreApplication.translate('MapMatching', message)
+        return self.translator.translate(message)
 
     def add_action(
-            self,
-            icon_path,
-            text,
-            callback,
-            enabled_flag=True,
-            add_to_menu=True,
-            add_to_toolbar=True,
-            status_tip=None,
-            whats_this=None,
-            parent=None):
+        self,
+        icon_path,
+        text,
+        callback,
+        enabled_flag=True,
+        add_to_menu=True,
+        add_to_toolbar=True,
+        status_tip=None,
+        whats_this=None,
+        parent=None,
+    ):
         """Add a toolbar icon to the toolbar.
 
         :param icon_path: Path to the icon for this action. Can be a resource

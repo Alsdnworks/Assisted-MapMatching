@@ -10,9 +10,10 @@ class Translator:
         self.current_dir = os.path.dirname(__file__)
         self.default_locale = "en"
         self.supported_locales = ["en", "fr", "es"]
-        translator = QTranslator()
-        translator.load(self.locale_path())
-        QCoreApplication.installTranslator(translator)
+        self.translator = QTranslator()
+        translation_file_path = self.locale_path()
+        self.translator.load(translation_file_path)
+        QCoreApplication.installTranslator(self.translator)
 
     def supported_locale(self, locale):
         if locale in self.supported_locales:
